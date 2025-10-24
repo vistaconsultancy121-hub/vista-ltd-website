@@ -1,0 +1,209 @@
+/* styles.css - Vista Ltd single-page site (blue & white) */
+:root{
+  --blue:#0B5FFF;
+  --navy:#093A8A;
+  --muted:#6b7280;
+  --bg:#f8fafc;
+  --maxw:1100px;
+  --radius:12px;
+  --gap:20px;
+  font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  color:#0f1724;
+  background:linear-gradient(180deg,var(--bg),white 40%);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.5;
+  font-size:16px;
+}
+
+.container{
+  width:calc(100% - 40px);
+  max-width:var(--maxw);
+  margin:0 auto;
+  padding:40px 0;
+}
+
+/* Header */
+.site-header{
+  background:rgba(255,255,255,0.9);
+  position:sticky;
+  top:0;
+  z-index:40;
+  backdrop-filter: blur(6px);
+  border-bottom:1px solid rgba(11,95,255,0.06);
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--gap);
+}
+
+/* Logo and brand */
+.logo{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  text-decoration:none;
+  color:var(--navy);
+}
+.logo .brand{
+  font-weight:700;
+  font-size:18px;
+}
+
+/* Navigation */
+.nav-list{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  gap:18px;
+  align-items:center;
+}
+.nav-list a{
+  text-decoration:none;
+  color:var(--navy);
+  padding:8px 10px;
+  border-radius:8px;
+}
+.nav-list a:hover, .nav-list a:focus{ background:rgba(11,95,255,0.08)}
+
+/* small screen nav */
+.nav-toggle{
+  display:none;
+  border:0;
+  background:transparent;
+  font-weight:600;
+  color:var(--navy);
+}
+
+/* Hero */
+.hero{
+  padding-top:48px;
+  padding-bottom:48px;
+}
+.hero-inner{
+  display:grid;
+  grid-template-columns:1fr 320px;
+  gap:28px;
+  align-items:start;
+  padding-bottom:10px;
+}
+.hero-copy h1{
+  margin:0 0 16px 0;
+  font-size:28px;
+  color:var(--navy);
+}
+.hero-copy p{margin:0 0 20px 0; color:var(--muted)}
+.cta{
+  display:inline-block;
+  background:var(--blue);
+  color:white;
+  text-decoration:none;
+  padding:12px 18px;
+  border-radius:10px;
+  font-weight:600;
+}
+.hero-card{
+  background:white;
+  border-radius:var(--radius);
+  box-shadow:0 6px 20px rgba(11,95,255,0.08);
+  padding:18px;
+  border:1px solid rgba(11,95,255,0.06);
+}
+.hero-card h3{margin:0 0 6px 0}
+.contact-list{margin:12px 0 0 0}
+.contact-list dt{font-size:12px; color:var(--muted)}
+.contact-list dd{margin:4px 0 10px 0}
+
+/* Sections */
+.section{padding:36px 0;}
+.section h2{margin:0 0 12px 0; color:var(--navy)}
+.lead{color:var(--muted); margin-bottom:18px}
+
+/* Services grid */
+.services-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+.service{
+  background:white;
+  border-radius:12px;
+  padding:18px;
+  border:1px solid rgba(11,95,255,0.04);
+  box-shadow:0 6px 18px rgba(11,95,255,0.03);
+}
+.service h3{margin:0 0 8px 0}
+
+/* Contact */
+.contact-grid{
+  display:grid;
+  grid-template-columns:1fr 320px;
+  gap:24px;
+  align-items:start;
+}
+.contact-form{
+  background:white;
+  padding:18px;
+  border-radius:12px;
+  border:1px solid rgba(11,95,255,0.04);
+}
+.contact-form label{display:block; margin-top:12px; font-weight:600; font-size:14px}
+.contact-form input,
+.contact-form textarea{
+  width:100%;
+  padding:10px;
+  margin-top:6px;
+  border-radius:8px;
+  border:1px solid #d1d5db;
+  font-size:15px;
+}
+.form-actions{display:flex; gap:12px; margin-top:12px}
+.btn{
+  background:var(--blue);
+  color:white;
+  padding:10px 14px;
+  border-radius:10px;
+  border:0;
+  cursor:pointer;
+  font-weight:600;
+}
+.btn.ghost{
+  background:transparent;
+  color:var(--navy);
+  border:1px solid rgba(11,95,255,0.12);
+}
+
+/* Footer */
+.site-footer{
+  border-top:1px solid rgba(11,95,255,0.06);
+  padding:18px 0;
+  background:white;
+}
+.footer-inner{display:flex; justify-content:space-between; align-items:center; gap:12px}
+.footer-nav{list-style:none; display:flex; gap:12px; margin:0; padding:0}
+.footer-nav a{text-decoration:none; color:var(--muted); font-size:14px}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero-inner{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .services-grid{grid-template-columns:1fr}
+  .hero-card{order:2}
+}
+
+@media (max-width:640px){
+  .nav-list{display:none; position:absolute; right:16px; top:64px; background:white; padding:12px; border-radius:10px; box-shadow:0 8px 30px rgba(2,6,23,0.08)}
+  .nav-toggle{display:inline-block}
+  .header-inner{padding:10px 0}
+  .container{padding:20px 0}
+  html{font-size:15px}
+}
